@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Attendance Report</title></head>
+<body>
+    <h1>Attendance Report</h1>
+    <table border="1">
+        <tr><th>User ID</th><th>Time</th><th>Status</th></tr>
+        {% for item in data %}
+        <tr><td>{{ item.user_id }}</td><td>{{ item.time }}</td><td>{{ item.status }}</td></tr>
+        {% endfor %}
+    </table>
+    <a href="/">Back to Home</a>
+</body>
+</html>

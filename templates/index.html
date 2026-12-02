@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance System</title>
+</head>
+<body>
+    <h1>AI Attendance System</h1>
+
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username (e.g., admin)">
+    <input type="password" id="password" placeholder="Password (e.g., password)">
+    <button onclick="login()">Login</button>
+    <p id="login-status"></p>
+
+    <h2>Enroll a New User</h2>
+    <input type="text" id="name" placeholder="Enter name">
+    <button onclick="enrollUser()">Enroll</button>
+    <p id="enroll-status"></p>
+
+    <h2>Check In</h2>
+    <button onclick="checkIn()">Check In</button>
+    <p id="checkin-status"></p>
+
+    <script>
+        let token = '';  // Stores the login token
+
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const response = await fetch('/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+            const result = await response.json();
+            if (result.token) {
+                token = result.token;
+                document.getElementById('login-status').textContent = 'Logged in successfully!';
+            } else {
+                document.getElementById('login-status').textContent = result.error || 'Login failed';
+            }
+        }
+
+        async function enrollUser() {
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            const name = document.getElementById('name').value;
+            // Dummy embedding (replace with real face capture from camera)
+            const embedding = [0.1, 0.2, 0.3];
+            const response = await fetch('/enroll', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ name, embedding })
+            });
+            const result = await response.json();
+            document.getElementById('enroll-status').textContent = result.message || result.error;
+        }
+
+        async function checkIn() {
+            if (!token) {
+                alert('Please login first!');
+                return;
+            }
+            // Dummy embedding (replace with real face capture from camera)
+            const embedding = [0.1, 0.2, 0.3];
+            const response = await fetch('/check-in', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                body: JSON.stringify({ embedding })
+            });
+            const result = await response.json();
+            document.getElementById('checkin-status').textContent = result.message || result.error;
+        }
+    </script>
+</body>
+</html>

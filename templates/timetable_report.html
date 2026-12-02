@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Timetable-Based Attendance Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        form { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; }
+        input, select { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; }
+        button { padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #218838; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .links { text-align: center; margin-bottom: 20px; }
+        .nav-button { display: inline-block; padding: 12px 20px; margin: 5px; background-color: #007bff; color: white; text-decoration: none; border-radius: 8px; transition: background-color 0.3s, transform 0.2s; font-weight: bold; }
+        .nav-button:hover { background-color: #0056b3; transform: translateY(-2px); }
+        .nav-button.logout { background-color: #dc3545; }
+        .nav-button.logout:hover { background-color: #c82333; }
+    </style>
+</head>
+<body>
+    <h1>Timetable-Based Attendance Report</h1>
+    <div class="links">
+        <a href="/" class="nav-button">🏠 Dashboard</a>
+        <a href="/report" class="nav-button">📊 General Reports</a>
+        <a href="/timetable" class="nav-button">📅 Timetable</a>
+        <a href="/logout" class="nav-button logout">🚪 Logout</a>
+    </div>
+    <form method="get">
+        <label for="class">Class:</label>
+        <input type="text" id="class" name="class" value="{{ class_filter }}">
+        <label for="section">Section:</label>
+        <input type="text" id="section" name="section" value="{{ section_filter }}">
+        <label for="subject">Subject:</label>
+        <input type="text" id="subject" name="subject" value="{{ subject_filter }}">
+        <label for="day">Day:</label>
+        <select id="day" name="day">
+            <option value="">All Days</option>
+            <option value="Monday" {% if day_filter == 'Monday' %}selected{% endif %}>Monday</option>
+            <option value="Tuesday" {% if day_filter == 'Tuesday' %}selected{% endif %}>Tuesday</option>
+            <option value="Wednesday" {% if day_filter == 'Wednesday' %}selected{% endif %}>Wednesday</option>
+            <option value="Thursday" {% if day_filter == 'Thursday' %}selected{% endif %}>Thursday</option>
+            <option value="Friday" {% if day_filter == 'Friday' %}selected{% endif %}>Friday</option>
+            <option value="Saturday" {% if day_filter == 'Saturday' %}selected{% endif %}>Saturday</option>
+            <option value="Sunday" {% if day_filter == 'Sunday' %}selected{% endif %}>Sunday</option>
+        </select>
+        <button type="submit">Filter Report</button>
+    </form>
+    <form method="post">
+        <button type="submit" name="export">📥 Export to CSV</button>
+    </form>
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Subject</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Penalty</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record[0] }}</td>
+            <td>{{ record[1] }}</td>
+            <td>{{ record[2] }}</td>
+            <td>{{ record[3] }}</td>
+            <td>{{ record[4] }}</td>
+            <td>{{ record[5] }}</td>
+            <td>{{ record[6] }}</td>
+            <td>{{ record[7] }}</td>
+            <td>{{ record[8] }}</td>
+            <td>{{ record[9] }}</td>
+            <td>{{ record[10] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

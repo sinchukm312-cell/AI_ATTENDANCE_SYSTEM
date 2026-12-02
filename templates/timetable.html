@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Class Timetable</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f4f4f4; }
+        h1 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .links { text-align: center; margin-bottom: 20px; }
+        .nav-button { display: inline-block; padding: 12px 20px; margin: 5px; background-color: #007bff; color: white; text-decoration: none; border-radius: 8px; transition: background-color 0.3s, transform 0.2s; font-weight: bold; }
+        .nav-button:hover { background-color: #0056b3; transform: translateY(-2px); }
+        .nav-button.logout { background-color: #dc3545; }
+        .nav-button.logout:hover { background-color: #c82333; }
+        .delete { color: #dc3545; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <h1>Class Timetable</h1>
+    <div class="links">
+        <a href="/" class="nav-button">🏠 Dashboard</a>
+        <a href="/add_timetable" class="nav-button">➕ Add Timetable Entry</a>
+        <a href="/timetable_report" class="nav-button">📋 Timetable Report</a>
+        <a href="/logout" class="nav-button logout">🚪 Logout</a>
+    </div>
+    <table>
+        <tr>
+            <th>Class</th>
+            <th>Section</th>
+            <th>Subject</th>
+            <th>Day</th>
+            <th>Start Time</th>
+            <th>End Time</th>
+            <th>Actions</th>
+        </tr>
+        {% for record in records %}
+        <tr>
+            <td>{{ record[1] }}</td>  <!-- Class -->
+            <td>{{ record[2] }}</td>  <!-- Section -->
+            <td>{{ record[3] }}</td>  <!-- Subject -->
+            <td>{{ record[4] }}</td>  <!-- Day -->
+            <td>{{ record[5] }}</td>  <!-- Start Time -->
+            <td>{{ record[6] }}</td>  <!-- End Time -->
+            <td><a href="/delete_timetable/{{ record[0] }}" class="delete">Delete</a></td>  <!-- Delete link using record[0] for ID -->
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

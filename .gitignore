@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+venv/
+.venv/
+
+# Database and private information
+*.db
+*.sqlite
+*.sqlite3
+.env
+.env.*
+
+# Student records and face datasets
+/3rd Sem A Sec/
+/5th Sem C Sec/
+/registered_faces/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log

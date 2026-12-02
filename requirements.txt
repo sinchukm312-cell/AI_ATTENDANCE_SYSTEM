@@ -1,0 +1,7 @@
+flask
+sqlalchemy
+pandas
+matplotlib
+flask-jwt-extended
+opencv-python
+psycopg2  # For PostgreSQL on Heroku (optional, but good for production)
